@@ -1,120 +1,77 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react"
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [submit, setSubmit] = useState(false)
+  const [info, setInfo]  = useState({
+    name: '',
+    email: '',
+    Phone: '',
+    edu: '',
+    eduTitle: '',
+    eduDate: '',
+    companyName: '',
+    position: '',
+    mainResponsibilities: '',
+    dateStarted: '',
+    dateEnded: ''
+  })
+
+  const handleChange = (e, info){
+    setInfo((prevInfo) => ({...prevInfo, info: e.target.value}))
+  }
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <h1>CV Application</h1>
+      {!submit && <>
+        <h3>General information</h3>
+        <label htmlFor="name">Full name:</label><br /><br />
+        <input  type="text" id="name" value={info.name} onChange={(e) => handleChange(e, 'name')} name="name"/><br /><br />
+        
+        <label htmlFor="email">Email:</label><br /><br />
+        <input  type="email" id="email" name="email"/><br /><br />
+        
+        <label htmlFor="phone">Phone:</label><br /><br />
+        <input  type="tel" id="phone" name="phone"/><br /><br />
+        
+        <h3>Education</h3><br /><br />
+        
+        <label htmlFor="edu">School/Uni:</label><br /><br />
+        <input  type="text" id="edu" name="edu"/><br /><br />
+        
+        <label htmlFor="eduTitle">Title of study:</label><br /><br />
+        <input  type="text" id="eduTitle" name="eduTitle"/><br /><br />
 
-      <div className="ticks"></div>
+        <label htmlFor="eduDate">Date of study:</label><br /><br />
+        <input  type="text" id="eduDate" name="eduDate" placeholder="e.g. 2020-2024"/><br /><br />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <h3>Work experience</h3><br /><br />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <label htmlFor="companyName">Company:</label><br /><br />
+        <input  type="text" id="companyName" name="companyName"/><br /><br />
+
+        <label htmlFor="position">Position:</label><br /><br />
+        <input  type="text" id="position" name="position"/><br /><br />
+
+        <label htmlFor="responsibilites">Main responsibilities:</label><br /><br />
+        <input  type="text" id="responsibilites" name="responsibilites"/><br /><br />
+
+        <label htmlFor="dateStarted">From:</label><br /><br />
+        <input  type="date" id="dateStarted" name="dateStarted"/><br /><br />
+
+        <label htmlFor="dateEnded">Until:</label><br /><br />
+        <input  type="date" id="dateEnded" name="dateEnded"/><br /><br />
+
+        <button type="button" onClick={() => {setSubmit(!submit)}}>Submit CV</button>
+      </>}
+      {submit && <>
+        <h2>CV Preview</h2>
+        <h3>General information</h3>
+        <h3>Education</h3>
+        <h3>Work experience</h3>
+        <button type="button" onClick={() => setSubmit(!submit)}>Edit CV</button>
+      </>}
+
     </>
   )
 }
